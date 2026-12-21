@@ -43,8 +43,6 @@ jobs:
           rm -rf _native_scaffold
       - name: Install dependencies
         run: flutter pub get
-      - name: Apply platform patches
-        run: dart run tools/patch_platforms.dart
       - name: Analyze Dart source
         run: flutter analyze --no-fatal-infos
       - name: Run unit tests
