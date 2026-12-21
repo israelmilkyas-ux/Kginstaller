@@ -35,6 +35,8 @@ jobs:
           flutter create --platforms=android,windows --org org.bethel --project-name bethel_kg _native_scaffold
           cp -R _native_scaffold/android ./android
           cp _native_scaffold/.metadata ./.metadata
+          sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 36/' android/app/build.gradle.kts
+          grep -q 'compileSdk = 36' android/app/build.gradle.kts
       - name: Install dependencies
         run: flutter pub get
       - name: Analyze Dart source
