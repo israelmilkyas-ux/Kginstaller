@@ -15,9 +15,9 @@ flutter pub get
 flutter run
 ```
 
-The GitHub Actions workflow builds Android APK and Windows ZIP artifacts on
-manual dispatch or a `v*` tag. Tag builds also publish both packages as GitHub
-Release assets.
+The GitHub Actions workflow builds Android APK and Windows ZIP artifacts on pull
+requests to `main`, manual dispatch, or a `v*` tag. Tag builds also publish both
+packages as GitHub Release assets.
 
 Noto Sans and Noto Sans Ethiopic font assets are licensed under the SIL Open
 Font License; see `assets/fonts/OFL.txt` and `assets/fonts/OFL-Ethiopic.txt`.

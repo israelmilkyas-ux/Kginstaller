@@ -88,7 +88,7 @@ class DashboardScreen extends StatelessWidget {
             label: 'Home',
           ),
           NavigationDestination(
-            icon: Icon(Icons.child_care_outlined),
+            icon: Icon(Icons.people_outline),
             label: 'Students',
           ),
           NavigationDestination(
@@ -161,8 +161,8 @@ class _ModuleGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final modules = [
-      (title: 'Students', icon: Icons.child_care_outlined),
+    const modules = [
+      (title: 'Students', icon: Icons.people_outline),
       (title: 'Attendance', icon: Icons.fact_check_outlined),
       (title: 'Fees', icon: Icons.account_balance_wallet_outlined),
       (title: 'Reports', icon: Icons.bar_chart_outlined),
