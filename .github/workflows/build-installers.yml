@@ -29,17 +29,20 @@ jobs:
         with:
           channel: stable
           cache: true
-      - name: Install dependencies
-        run: flutter pub get
-      - name: Generate Android and Windows native project files
+      - name: Generate Android native project files
         shell: bash
         run: |
-          flutter create --platforms=android,windows --org org.bethel --project-name bethel_kg .
-          sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 36/' android/app/build.gradle.kts
-          grep -q 'compileSdk = 36' android/app/build.gradle.kts
+          flutter create --platforms=android --org org.bethel --project-name bethel_kg _native_scaffold
+          cp -R _native_scaffold/android ./android
+          cp _native_scaffold/.metadata ./.metadata
+          rm -rf _native_scaffold
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Apply platform patches
+        run: dart run tools/patch_platforms.dart
       - name: Analyze Dart source
         run: flutter analyze --no-fatal-infos
-      - name: Test Flutter app
+      - name: Run unit tests
         run: flutter test
       - name: Build release APK
         run: flutter build apk --release
@@ -62,18 +65,18 @@ jobs:
         with:
           channel: stable
           cache: true
-      - name: Enable Windows desktop
-        shell: pwsh
-        run: flutter config --enable-windows-desktop
-      - name: Install dependencies
-        run: flutter pub get
       - name: Generate Windows native project files
         shell: pwsh
         run: |
-          flutter create --platforms=android,windows --org org.bethel --project-name bethel_kg .
+          flutter create --platforms=windows --org org.bethel --project-name bethel_kg _native_scaffold
+          Copy-Item -Recurse _native_scaffold/windows ./windows
+          Copy-Item _native_scaffold/.metadata ./.metadata
+          Remove-Item -Recurse -Force _native_scaffold
+      - name: Install dependencies
+        run: flutter pub get
       - name: Analyze Dart source
         run: flutter analyze --no-fatal-infos
-      - name: Test Flutter app
+      - name: Run unit tests
         run: flutter test
       - name: Build Windows release
         run: flutter build windows --release
