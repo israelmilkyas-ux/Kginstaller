@@ -29,14 +29,14 @@ jobs:
         with:
           channel: stable
           cache: true
+      - name: Install dependencies
+        run: flutter pub get
       - name: Generate Android and Windows native project files
         shell: bash
         run: |
           flutter create --platforms=android,windows --org org.bethel --project-name bethel_kg .
           sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 36/' android/app/build.gradle.kts
           grep -q 'compileSdk = 36' android/app/build.gradle.kts
-      - name: Install dependencies
-        run: flutter pub get
       - name: Analyze Dart source
         run: flutter analyze --no-fatal-infos
       - name: Build release APK
@@ -63,12 +63,12 @@ jobs:
       - name: Enable Windows desktop
         shell: pwsh
         run: flutter config --enable-windows-desktop
+      - name: Install dependencies
+        run: flutter pub get
       - name: Generate Windows native project files
         shell: pwsh
         run: |
           flutter create --platforms=android,windows --org org.bethel --project-name bethel_kg .
-      - name: Install dependencies
-        run: flutter pub get
       - name: Analyze Dart source
         run: flutter analyze --no-fatal-infos
       - name: Build Windows release
