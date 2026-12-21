@@ -32,9 +32,7 @@ jobs:
       - name: Generate Android and Windows native project files
         shell: bash
         run: |
-          flutter create --platforms=android,windows --org org.bethel --project-name bethel_kg _native_scaffold
-          cp -R _native_scaffold/android ./android
-          cp _native_scaffold/.metadata ./.metadata
+          flutter create --platforms=android,windows --org org.bethel --project-name bethel_kg .
           sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 36/' android/app/build.gradle.kts
           grep -q 'compileSdk = 36' android/app/build.gradle.kts
       - name: Install dependencies
@@ -68,9 +66,7 @@ jobs:
       - name: Generate Windows native project files
         shell: pwsh
         run: |
-          flutter create --platforms=android,windows --org org.bethel --project-name bethel_kg _native_scaffold
-          Copy-Item -Recurse _native_scaffold/windows ./windows
-          Copy-Item _native_scaffold/.metadata ./.metadata
+          flutter create --platforms=android,windows --org org.bethel --project-name bethel_kg .
       - name: Install dependencies
         run: flutter pub get
       - name: Analyze Dart source
