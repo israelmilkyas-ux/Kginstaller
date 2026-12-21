@@ -34,6 +34,14 @@ jobs:
         with:
           channel: stable
           cache: true
+      - name: Print runner debug details
+        if: runner.debug == '1'
+        shell: bash
+        run: |
+          flutter --version
+          dart --version
+          uname -a
+          java -version
       - name: Generate Android native project files
         shell: bash
         run: |
@@ -68,6 +76,14 @@ jobs:
         with:
           channel: stable
           cache: true
+      - name: Print runner debug details
+        if: runner.debug == '1'
+        shell: pwsh
+        run: |
+          flutter --version
+          dart --version
+          Get-CimInstance Win32_OperatingSystem | Format-List Caption, Version, OSArchitecture
+          java -version
       - name: Generate Windows native project files
         shell: pwsh
         run: |
