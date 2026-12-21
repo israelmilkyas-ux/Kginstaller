@@ -2,6 +2,11 @@ name: Build Bethel Kindergarten installers
 
 on:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Version tag to publish (for example v1.0.0)
+        required: true
+        type: string
   pull_request:
     branches:
       - main
@@ -94,7 +99,7 @@ jobs:
 
   publish-release:
     name: Publish downloadable release
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     needs: [android, windows]
     runs-on: ubuntu-latest
     permissions:
@@ -113,6 +118,8 @@ jobs:
       - name: Publish GitHub release assets
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
+          target_commitish: ${{ github.sha }}
           generate_release_notes: true
           files: |
             release/android/app-release.apk
